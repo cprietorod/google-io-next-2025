@@ -1,0 +1,688 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Google I/O & Cloud Next 2025 | Key Takeaways</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700;900&display=swap" rel="stylesheet">
+    <style>
+        /* Custom styles for the presentation */
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #111827; /* Dark background for the page */
+            color: #F9FAFB;
+            overflow: hidden;
+            margin: 0;
+            padding: 0;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+        }
+
+        #presentation-container {
+            width: 100%;
+            height: 100%;
+            position: relative;
+        }
+
+        .slide {
+            position: absolute;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+            align-items: center;
+            padding: 2rem 4rem;
+            opacity: 0;
+            visibility: hidden;
+            transition: opacity 0.6s ease-in-out, transform 0.6s ease-in-out;
+            transform: scale(0.98);
+            background-size: 400% 400%;
+            background-image: linear-gradient(135deg, #1a1a2e, #16213e, #0f3460, #1a1a2e);
+            animation: gradientBG 20s ease infinite;
+        }
+
+        @keyframes gradientBG {
+            0% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
+            100% { background-position: 0% 50%; }
+        }
+
+        .slide.active {
+            opacity: 1;
+            visibility: visible;
+            transform: scale(1);
+            z-index: 1;
+        }
+
+        .slide-content {
+            max-width: 1100px;
+            width: 100%;
+            text-align: left;
+        }
+        
+        .slide-title {
+            font-size: 2.75rem;
+            font-weight: 900;
+            line-height: 1.2;
+            margin-bottom: 1rem;
+            background: linear-gradient(90deg, #4285F4, #34A853, #FBBC05, #EA4335);
+            -webkit-background-clip: text;
+            -webkit-text-fill-color: transparent;
+            background-clip: text;
+            text-fill-color: transparent;
+        }
+        
+        .slide-subtitle {
+            font-size: 1.5rem;
+            font-weight: 400;
+            color: #E5E7EB;
+            margin-bottom: 2rem;
+        }
+
+        .section-title .slide-title {
+            font-size: 4rem;
+            text-align: center;
+        }
+
+        ul {
+            list-style: none;
+            padding-left: 0;
+        }
+
+        li {
+            margin-bottom: 1.25rem;
+            padding-left: 2rem;
+            position: relative;
+            font-size: 1.05rem;
+            line-height: 1.6;
+            color: #D1D5DB;
+        }
+
+        li::before {
+            content: '•';
+            position: absolute;
+            left: 0;
+            font-size: 1.5rem;
+            line-height: 1.6;
+            color: #4285F4;
+        }
+        
+        li strong {
+            color: #FBBC05;
+            font-weight: 600;
+        }
+
+        .call-to-action {
+            background-color: rgba(251, 188, 5, 0.1);
+            border-left: 4px solid #FBBC05;
+            padding: 1rem 1.5rem;
+            margin-top: 2rem;
+            border-radius: 0.5rem;
+            font-style: italic;
+            color: #FDE68A;
+        }
+        
+        .key-message {
+            background-color: rgba(66, 133, 244, 0.1);
+            border-left: 4px solid #4285F4;
+            padding: 1rem 1.5rem;
+            margin-top: 1rem;
+            margin-bottom: 1.5rem;
+            border-radius: 0.5rem;
+            font-style: italic;
+            color: #A5B4FC;
+        }
+        
+        .synergy-diagram {
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            gap: 1rem;
+            margin: 2rem 0;
+        }
+
+        .synergy-box {
+            background-color: #1F2937;
+            border: 1px solid #4B5563;
+            padding: 1.5rem;
+            border-radius: 0.75rem;
+            width: 40%;
+            text-align: center;
+        }
+        
+        .synergy-box h3 {
+            font-size: 1.25rem;
+            font-weight: 700;
+            margin-bottom: 0.5rem;
+        }
+        
+        .synergy-box p {
+            font-size: 0.9rem;
+            color: #9CA3AF;
+        }
+        
+        .synergy-io h3 { color: #34A853; }
+        .synergy-next h3 { color: #EA4335; }
+
+        /* FIX: Replaced arrow styles to prevent overlap */
+        .synergy-arrow {
+            display: flex;
+            flex-direction: column;
+            align-items: center;
+            justify-content: center;
+            gap: 0.5rem;
+            width: 180px;
+            text-align: center;
+        }
+
+        .arrow-icon {
+            font-size: 2.5rem;
+            color: #9CA3AF;
+            line-height: 1;
+        }
+
+        .arrow-text {
+            font-size: 0.8rem;
+            color: #D1D5DB;
+        }
+
+        #progress-bar {
+            position: fixed;
+            bottom: 0;
+            left: 0;
+            height: 6px;
+            background: linear-gradient(90deg, #4285F4, #34A853, #FBBC05, #EA4335);
+            width: 0%;
+            transition: width 0.3s ease-out;
+            z-index: 10;
+        }
+        
+        #slide-counter {
+            position: fixed;
+            bottom: 1rem;
+            right: 1rem;
+            background-color: rgba(0,0,0,0.5);
+            color: #fff;
+            padding: 0.5rem 1rem;
+            border-radius: 9999px;
+            font-size: 0.9rem;
+            z-index: 10;
+        }
+
+        .grid-2-col {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
+            gap: 2rem;
+        }
+        
+        .gemini-table {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 1rem;
+            margin-top: 1.5rem;
+            font-size: 0.9rem;
+        }
+        .gemini-table div {
+            background-color: #1F2937;
+            padding: 1rem;
+            border-radius: 0.5rem;
+        }
+        .gemini-table .header {
+            font-weight: 700;
+            color: #4285F4;
+            background-color: transparent;
+            padding-bottom: 0.5rem;
+        }
+    </style>
+</head>
+<body>
+
+    <div id="presentation-container">
+        <!-- Slide 1: Title -->
+        <div class="slide active">
+            <div class="slide-content text-center">
+                <h1 class="slide-title !text-5xl">Two Events, One Innovation Ecosystem:<br>Google I/O & Google Cloud Next</h1>
+                <p class="slide-subtitle">Key takeaways for technical leaders</p>
+            </div>
+        </div>
+
+        <!-- Slide 2: What is Google I/O? -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">Google I/O: The Pulse of Developer Innovation</h2>
+                <ul>
+                    <li><strong>Focus:</strong> Google I/O is a <strong>developer-focused event</strong> that highlights new <strong>APIs, Web, Mobile, and Client-side AI</strong> advancements.</li>
+                    <li>It introduces innovations like <strong>Gemini Nano in Chrome</strong> for private, on-device AI features, eliminating server-side inference costs and enabling offline functionality.</li>
+                    <li>Major updates for <strong>Android (Android 16, Android XR)</strong> and <strong>Jetpack Compose</strong> drive new possibilities in mobile app development.</li>
+                    <li>New web UI features leveraging modern <strong>HTML, CSS, and JavaScript primitives</strong> enable complex components with less code.</li>
+                    <li><strong>Firebase Studio</strong> is reimagined as an AI-first development workspace for rapid prototyping.</li>
+                    <li>The event showcases <strong>Project Astra</strong>, exploring the future of universal AI assistants.</li>
+                </ul>
+                <div class="key-message">
+                    <strong>For you:</strong> This is where you discover the <strong>tools your team will use to build tomorrow's experiences</strong>, fostering a culture of rapid innovation and co-creation.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 3: What is Google Cloud Next? -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">Google Cloud Next: The Enterprise Cloud Strategy</h2>
+                <ul>
+                    <li><strong>Focus:</strong> Google Cloud Next centers on <strong>enterprise solutions, infrastructure, data, security, and AI at scale</strong>.</li>
+                    <li>It unveils a new generation of <strong>Intelligent Infrastructure</strong> optimized for AI workloads.</li>
+                    <li><strong>Cloud Wide Area Network (Cloud WAN)</strong> makes Google’s private fiber backbone directly available.</li>
+                    <li><strong>Google Kubernetes Engine (GKE)</strong> is positioned as the premier platform for AI workloads.</li>
+                    <li><strong>Firebase AI Logic</strong> offers an easy way to integrate and deploy AI into applications.</li>
+                    <li>A comprehensive <strong>agentic AI stack</strong> is launched, with the <strong>Agent Development Kit (ADK)</strong>.</li>
+                </ul>
+                 <div class="key-message">
+                    <strong>For you:</strong> This is where you define the <strong>platform on which those experiences will run securely and scalably</strong>, empowering your organization's growth.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 4: The Strategic Synergy -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">Why Should You Care About Both?</h2>
+                <div class="synergy-diagram">
+                    <div class="synergy-box synergy-io">
+                        <h3>Google I/O</h3>
+                        <p>Product Innovation & User Experience</p>
+                    </div>
+                    <!-- FIX: Reworked HTML and CSS for the arrow diagram -->
+                    <div class="synergy-arrow">
+                        <span class="arrow-text">▶ Needs Scale & Security</span>
+                        <span class="arrow-icon">⟷</span>
+                        <span class="arrow-text">◀ Enables New Experiences</span>
+                    </div>
+                    <div class="synergy-box synergy-next">
+                        <h3>Google Cloud Next</h3>
+                        <p>Enterprise Platform & Infrastructure</p>
+                    </div>
+                </div>
+                <div class="key-message">
+                    Understanding both allows you to <strong>align your team's innovation with a robust infrastructure strategy</strong>. Google's cohesive strategy ensures that cutting-edge user experiences (I/O) can be rapidly developed and then scaled, secured, and managed effectively for enterprise deployment (Next).
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 5: Section Title 1 -->
+        <div class="slide section-title">
+            <div class="slide-content">
+                <h1 class="slide-title">Optimizing Your Core:<br>High-Performance Infrastructure and Data</h1>
+            </div>
+        </div>
+
+        <!-- Slide 6: Optimized Infrastructure -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">More Performance, Less Cost</h2>
+                 <ul>
+                    <li><strong>Cloud Wide Area Network (Cloud WAN):</strong> Google has made its extensive private fiber backbone directly available.
+                        <ul>
+                            <li style="color: #A5B4FC;"><strong>Benefit:</strong> Promises <strong>up to 40% better network performance</strong> and a similar reduction in total cost of ownership for global deployments.</li>
+                        </ul>
+                    </li>
+                    <li><strong>Rapid Storage:</strong> Google introduced its first zonal object storage solution for high-performance data operations.
+                        <ul>
+                            <li style="color: #A5B4FC;"><strong>Benefit:</strong> It offers <strong>five times lower latency for random reads and writes</strong> compared to the fastest cloud alternatives.</li>
+                        </ul>
+                    </li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 7: Database Modernization -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">A Database for Every Need</h2>
+                <div class="grid-2-col">
+                    <div>
+                        <ul>
+                           <li><strong>Firebase Data Connect (GA):</strong> Secure, serverless API connections to Cloud SQL for Postgres, accelerating development.</li>
+                           <li><strong>Firestore with MongoDB Compatibility:</strong> A fully managed MongoDB-type instance on Firestore.</li>
+                        </ul>
+                    </div>
+                    <div>
+                        <ul>
+                           <li><strong>BigQuery Pipe Syntax (GA):</strong> A new, more intuitive query syntax using Unix-like pipes.</li>
+                           <li><strong>Database Center:</strong> A unified interface for managing and monitoring fleets of Google Cloud databases.</li>
+                        </ul>
+                    </div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 8: Efficiency with Serverless -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">Accelerate Development with Serverless</h2>
+                 <ul>
+                    <li><strong>Cloud Run Enhancements:</strong> Enables <strong>automatic, on-demand, and rapid scaling</strong> of instances from zero to many, alongside a cost-effective pay-per-use pricing model.</li>
+                    <li><strong>Firebase App Hosting (GA):</strong> Empowers teams to <strong>deploy production-grade web applications with CI/CD rigor</strong>. New features include deployment from the local Firebase CLI and Terraform support.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 9: Section Title 2 -->
+        <div class="slide section-title">
+            <div class="slide-content">
+                <h1 class="slide-title">Building the Future of the Web:<br>Performance and Productivity</h1>
+            </div>
+        </div>
+        
+        <!-- Slide 10: The Obsession with Performance -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">Core Web Vitals: Beyond the Metric</h2>
+                <div class="key-message">
+                    "Good performance is not optional. It directly impacts your SEO, user retention, and overall business success."
+                </div>
+                <ul>
+                    <li><strong>Enhanced Chrome DevTools:</strong> Consolidates all <strong>Core Web Vitals info in one place</strong>, displaying real user experience data.</li>
+                    <li><strong>AI Assistance in DevTools:</strong> <strong>Gemini is now integrated</strong> to provide AI-powered insights for common performance issues.</li>
+                    <li><strong>Scheduler.yield & LoAF APIs:</strong> New APIs to improve application responsiveness and provide visibility into <strong>visual jank</strong>.</li>
+                </ul>
+                <div class="call-to-action">
+                    <strong>Call to Action:</strong> Empower your frontend team to leverage Chrome DevTools' integrated AI assistance for proactive performance optimization.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 11: Faster and Better UI -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">Accelerating Interface Development</h2>
+                <div class="key-message">
+                    "Empower your teams to focus on core business logic by reducing the burden of reinventing UI components."
+                </div>
+                <ul>
+                    <li><strong>Declarative UI Primitives (HTML/CSS):</strong> Build complex components like carousels with minimal to no JavaScript, drastically reducing code and improving performance.</li>
+                    <li><strong>Firebase Studio & App Hosting:</strong> A "prompt-to-code" capability that translates ideas or Figma designs into <strong>fully functional application prototypes</strong>.</li>
+                    <li><strong>Jetpack Compose & Material 3 (Android):</strong> Rebuilt navigation library simplifies building <strong>adaptive layouts</strong> across various Android devices.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 12: Section Title 3 -->
+        <div class="slide section-title">
+            <div class="slide-content">
+                <h1 class="slide-title">Firebase: Build More, Manage Less</h1>
+            </div>
+        </div>
+
+        <!-- Slide 13: Instant Functionality -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">'Plug-and-Play' Solutions for Rapid Development</h2>
+                <div class="key-message">
+                    "Add complex features to your app in hours, not months, drastically reducing development time."
+                </div>
+                <ul>
+                    <li><strong>Firebase Studio:</strong> A cloud-based AI workspace with a <strong>"prompt-to-code" capability</strong> to generate fully functional app prototypes from natural language.</li>
+                    <li><strong>Firebase Data Connect (GA):</strong> Automates the generation of API endpoints and SDKs, allowing developers to focus on queries rather than backend integrations.</li>
+                    <li><strong>Firebase AI Logic:</strong> An easy way to integrate and deploy AI into your applications, with support for the Gemini Developer API.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 14: Smart Operations -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">From Data to Decisions: Intelligent Monitoring</h2>
+                 <div class="key-message">
+                    "Move beyond simple error reporting to understanding the exact user impact to prioritize intelligently."
+                </div>
+                <ul>
+                    <li><strong>Firebase App Hosting Monitoring:</strong> Provides <strong>immediate insights into application performance and errors</strong> post-deployment.</li>
+                    <li><strong>AI Testing & App Testing Agents:</strong> Systematically test applications by simulating attacks and uses Gemini to <strong>create mobile app tests from natural language prompts</strong>.</li>
+                    <li><strong>Cloud Assist (Investigations Feature):</strong> AI-powered capability to <strong>diagnose problems with infrastructure and code</strong> by analyzing logs and providing hypotheses in seconds.</li>
+                </ul>
+            </div>
+        </div>
+
+        <!-- Slide 15: Section Title 4 -->
+        <div class="slide section-title">
+            <div class="slide-content">
+                <h1 class="slide-title">Empowering Your Team:<br>The New Era of Developer Productivity</h1>
+            </div>
+        </div>
+        
+        <!-- Slide 16: The AI Coding Companion -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">Gemini in Your IDE: A Force Multiplier</h2>
+                <ul>
+                    <li><strong>Intelligent Code Generation:</strong> Context-aware code completion and generation in VS Code & JetBrains.</li>
+                    <li><strong>Automated Testing & Debugging:</strong> Create unit tests, debug, and document code with local context.</li>
+                    <li><strong>Streamlined Workflows:</strong> Reach out to Docs, GitHub, and Jira without leaving the IDE.</li>
+                    <li><strong>AI Agents for SDLC:</strong> New agents for modernizing code, code reviews, and complex tasks like updating Node.js versions.</li>
+                </ul>
+                <div class="key-message">
+                    <strong>Impact:</strong> Free up senior developers to focus on complex architectural problems and innovation.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 17: A Robust Deployment Pipeline -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">Deploy Faster and with More Confidence</h2>
+                <ul>
+                    <li><strong>Firebase App Hosting (GA):</strong> Serverless solution for deploying full-stack web apps with built-in CI/CD.</li>
+                    <li><strong>Cloud Run Enhancements:</strong> Premier serverless platform for containerized services with easy deployment and auto-scaling.</li>
+                    <li><strong>Vertex AI Agent Engine:</strong> Fully managed, serverless runtime for AI agents with a new visual dashboard.</li>
+                    <li><strong>AI-Assisted Infrastructure Design:</strong> Visually architect applications and auto-generate Terraform code with Gemini Cloud Assist.</li>
+                </ul>
+                <div class="key-message">
+                    <strong>Message for the Leader:</strong> Reduce manual errors and significantly increase the velocity of delivering high-quality software.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 18: Section Title 5 -->
+        <div class="slide section-title">
+            <div class="slide-content">
+                <h1 class="slide-title">The AI Revolution:<br>From Infrastructure to Autonomous Agents</h1>
+            </div>
+        </div>
+
+        <!-- Slide 19: World-Class Infrastructure for AI -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">World-Class Infrastructure for AI</h2>
+                <p class="text-lg text-gray-300 mb-4">The foundation of Google's AI capabilities lies in its world-class, specialized infrastructure, designed to meet the escalating demands of AI workloads.</p>
+                <ul>
+                    <li><strong>TPUs (Tensor Processing Units):</strong> Google’s custom-designed AI chips. The <strong>seventh-gen Ironwood TPUs</strong> offer staggering performance and efficiency gains.</li>
+                    <li><strong>GPUs (Graphics Processing Units):</strong> Access to cutting-edge GPUs, including <strong>NVIDIA’s GB200 and B200 Blackwell GPUs</strong>, crucial for scaling complex Python-based AI workloads.</li>
+                </ul>
+                <div class="key-message">
+                    <strong>Message:</strong> Access to the same power Google uses for its own products. Google trains and serves its Gemini models on these very TPUs.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 20: Understanding the Gemini Family -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">Understanding the Gemini Family of Models</h2>
+                <p class="text-lg text-gray-300 mb-2">A tiered suite of models for diverse applications. Making the correct, cost-effective technical decision is a critical architectural consideration.</p>
+                <div class="gemini-table">
+                    <div class="header">Model</div>
+                    <div class="header">Primary Use Case</div>
+                    <div class="header">Key Differentiator</div>
+                    <div class="header">Architectural Consideration</div>
+                    
+                    <div><strong>Gemini 2.5 Pro</strong></div>
+                    <div>Complex analysis, report generation, advanced code debugging.</div>
+                    <div>Highest reasoning, "Deep Think" mode, largest context window.</div>
+                    <div>Best for <strong>asynchronous backend jobs</strong> where accuracy justifies cost.</div>
+
+                    <div><strong>Gemini 2.5 Flash</strong></div>
+                    <div>Real-time chatbots, summarization, general tasks.</div>
+                    <div>Optimized balance of <strong>speed, capability, and cost</strong>.</div>
+                    <div>Ideal for <strong>user-facing, synchronous API calls</strong> at scale.</div>
+
+                    <div><strong>Gemini 2.5 Flash-Lite</strong></div>
+                    <div>High-volume classification, simple data extraction, routing.</div>
+                    <div><strong>Fastest and lowest-cost</strong> model, optimized for on-device.</div>
+                    <div>Suitable for <strong>high-throughput background pipelines</strong>.</div>
+
+                    <div><strong>Gemini 2.5 Flash Native Audio & Live API</strong></div>
+                    <div>Voice-driven UIs, real-time translation.</div>
+                    <div>Bidirectional audio streaming, natural conversational flow.</div>
+                    <div>Requires a <strong>WebSocket-based architecture</strong> for streaming.</div>
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 21: Flexibility with Open Models -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">The Power of Choice: Gemma and Open Models</h2>
+                <ul>
+                    <li><strong>Gemma Family:</strong> Google’s <strong>open models</strong>, designed for adaptability. <strong>Gemma 3n</strong> is optimized for on-device operation.</li>
+                    <li><strong>Broad Ecosystem Access:</strong> Google Cloud's <strong>Model Garden</strong> provides access to hundreds of open-source models, including Llama 4.</li>
+                    <li><strong>Seamless Deployment:</strong> Easily deploy Gemma models directly from AI Studio into Cloud Run with just one click.</li>
+                </ul>
+                <div class="key-message">
+                    <strong>Message:</strong> Full control and flexibility to customize and deploy models. This open approach fosters innovation and reduces the fear of vendor lock-in.
+                </div>
+            </div>
+        </div>
+        
+        <!-- Slide 22: The Future is AI Agents -->
+        <div class="slide section-title">
+            <div class="slide-content">
+                <h1 class="slide-title">The Future is AI Agents</h1>
+            </div>
+        </div>
+
+        <!-- Slide 23: What is an AI Agent? -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">What is an AI Agent? Beyond a Chatbot</h2>
+                <p class="text-lg text-gray-300 mb-4">An intelligent system that relies on a language model to reason, possesses memory, and is connected to external tools to plan, execute, and complete complex tasks.</p>
+                <div class="synergy-diagram">
+                    <div class="synergy-box synergy-io"><h3>Model (LLM)</h3></div>
+                    <div class="synergy-arrow text-4xl">+</div>
+                    <div class="synergy-box synergy-next"><h3>Tools (APIs)</h3></div>
+                    <div class="synergy-arrow text-4xl">=</div>
+                    <div class="synergy-box"><h3>Agent that Acts</h3></div>
+                </div>
+                <div class="key-message">
+                    <strong>Message:</strong> A system that reasons, plans, and completes complex tasks from start to finish, automating processes and unlocking new use cases.
+                </div>
+            </div>
+        </div>
+
+        <!-- Slide 24: How to Build Agents -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">How to Build Agents: Vertex AI Agent Builder</h2>
+                <ol class="list-decimal pl-5 text-gray-300 space-y-3">
+                    <li><strong>Agent Development Kit (ADK):</strong> Open-source framework (Python/Java) to define an agent's goal, tools, and model.</li>
+                    <li><strong>Agent Engine:</strong> A fully managed, serverless runtime on Vertex AI for deploying and scaling agents.</li>
+                    <li><strong>Agent Garden:</strong> A repository of ready-to-use samples and pre-built agent patterns.</li>
+                    <li><strong>Agent2Agent (A2A) Protocol:</strong> An open standard for inter-agent communication and collaboration.</li>
+                    <li><strong>Model Context Protocol (MCP):</strong> A standardized format for models to access data sources and tools.</li>
+                </ol>
+                <div class="key-message mt-4">This comprehensive toolkit provides a clear path from a local script to a globally scaled, production-ready agent.</div>
+            </div>
+        </div>
+
+        <!-- Slide 25: Inspiring Use Case -->
+        <div class="slide">
+            <div class="slide-content">
+                <h2 class="slide-title">Inspiring Use Case: Autonomous Automation in Action</h2>
+                <p class="text-lg text-gray-300 mb-4">A real-world scenario of autonomous security automation, leveraging Google's unified security capabilities (GUS).</p>
+                <ul>
+                    <li><strong>Anomaly Detection and Triage:</strong> GUS, an AI-powered security agent, <strong>automatically detects anomalies</strong> like data leaks and malicious traffic in real-time.</li>
+                    <li><strong>Root Cause Analysis:</strong> The agent performs an <strong>AI-based investigation</strong>, analyzing logs to pinpoint the cause and recommend actionable insights.</li>
+                    <li><strong>Automated Action:</strong> The agent acts in real-time to mitigate risk and has the capability to feed alerts into tools like Jira for automated ticket creation.</li>
+                </ul>
+                <div class="key-message">
+                    <strong>Impact:</strong> Dramatically increase the speed and effectiveness of security analysts, moving from reactive responses to proactive, intelligent automation.
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <div id="progress-bar"></div>
+    <div id="slide-counter"></div>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const slides = document.querySelectorAll('.slide');
+            const progressBar = document.getElementById('progress-bar');
+            const slideCounter = document.getElementById('slide-counter');
+            let currentSlide = 0;
+            const totalSlides = slides.length;
+
+            function showSlide(index) {
+                // Ensure index is within bounds
+                if (index >= totalSlides) {
+                    index = totalSlides - 1;
+                } else if (index < 0) {
+                    index = 0;
+                }
+                
+                currentSlide = index;
+
+                // Hide all slides
+                slides.forEach(slide => {
+                    slide.classList.remove('active');
+                });
+
+                // Show the target slide
+                slides[currentSlide].classList.add('active');
+
+                // Update progress bar
+                const progressPercentage = ((currentSlide + 1) / totalSlides) * 100;
+                progressBar.style.width = `${progressPercentage}%`;
+                
+                // Update slide counter
+                slideCounter.textContent = `${currentSlide + 1} / ${totalSlides}`;
+            }
+
+            function nextSlide() {
+                if (currentSlide < totalSlides - 1) {
+                    showSlide(currentSlide + 1);
+                }
+            }
+
+            function prevSlide() {
+                if (currentSlide > 0) {
+                    showSlide(currentSlide - 1);
+                }
+            }
+
+            // Keyboard navigation
+            document.addEventListener('keydown', (e) => {
+                if (e.key === 'ArrowRight' || e.key === ' ') { // Space also goes to next slide
+                    e.preventDefault();
+                    nextSlide();
+                } else if (e.key === 'ArrowLeft') {
+                    e.preventDefault();
+                    prevSlide();
+                }
+            });
+            
+            // Initial setup
+            showSlide(0);
+        });
+    </script>
+
+</body>
+</html>
